@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10120f">
+<title>RECOMP — Tracker personale</title>
+<style>
+:root{--bg:#10120f;--panel:#191d18;--panel2:#20261f;--line:#30392f;--text:#f2f4ed;--muted:#a3ad9d;--lime:#c8f169;--lime2:#a9d84c;--orange:#f2b66d;--red:#f17d76;--radius:20px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#293522 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:auto;padding:26px 22px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:var(--lime);color:#182012;display:grid;place-items:center;font-weight:950;font-size:19px}.brand small{display:block;color:var(--muted);letter-spacing:.13em;font-size:10px;font-weight:800}.brand strong{font-size:18px;letter-spacing:.04em}.datepill{color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:9px 13px;font-size:12px}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:26px 0}.eyebrow{color:var(--lime);font-size:11px;letter-spacing:.16em;font-weight:850;text-transform:uppercase}.hero h1{font-size:clamp(28px,5vw,43px);line-height:1.08;margin:8px 0}.hero p{color:var(--muted);margin:0;max-width:610px}.goal{background:#242d1e;border:1px solid #465637;border-radius:16px;padding:13px 16px;min-width:170px}.goal span{display:block;color:var(--muted);font-size:11px}.goal b{font-size:20px;color:var(--lime)}
+.tabs{display:flex;gap:7px;overflow:auto;padding:5px 0 15px;margin-bottom:8px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 15px;border-radius:999px;white-space:nowrap;font-size:13px}.tab.active{background:var(--lime);border-color:var(--lime);color:#192012;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(145deg,#1c211b,#171b16);border:1px solid var(--line);border-radius:var(--radius);padding:19px;min-width:0}.span8{grid-column:span 8}.span7{grid-column:span 7}.span6{grid-column:span 6}.span5{grid-column:span 5}.span4{grid-column:span 4}.span12{grid-column:span 12}.card h2{font-size:16px;margin:0 0 14px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}.big{font-size:32px;font-weight:850;letter-spacing:-.04em}.lime{color:var(--lime)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:var(--panel2);border:1px solid var(--line);padding:13px;border-radius:15px}.stat b{display:block;font-size:21px}.stat span{font-size:11px;color:var(--muted)}
+.progress{height:9px;background:#30382e;border-radius:99px;overflow:hidden;margin:12px 0 7px}.progress i{display:block;height:100%;width:0;background:var(--lime);border-radius:99px;transition:width .25s}.macro{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}.macro div{background:var(--panel2);padding:12px;border-radius:13px}.macro b{display:block;font-size:18px}.macro span{font-size:11px;color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:11px;color:var(--muted)}input,select{width:100%;background:#11150f;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:10px 11px;outline:none}input:focus,select:focus{border-color:var(--lime)}.formrow{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.btn{border:0;border-radius:12px;background:var(--lime);color:#172010;font-weight:850;padding:11px 15px}.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.btn.danger{background:#3b2421;color:#ffb4ad}.btn.smallbtn{padding:7px 10px;font-size:12px}
+.list{display:flex;flex-direction:column;gap:8px}.item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--line);padding:11px 12px;border-radius:13px}.item .name{font-weight:650}.item .meta{font-size:11px;color:var(--muted)}.check{accent-color:var(--lime);width:18px;height:18px}.meal{border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:10px;background:#171c16}.mealhead{display:flex;justify-content:space-between;gap:12px}.mealhead b{font-size:14px}.mealhead strong{color:var(--lime);white-space:nowrap}.meal ul{padding-left:18px;margin:9px 0 0;color:#d4dbce;font-size:13px}.meal li{margin:3px 0}.notice{border-left:3px solid var(--orange);padding:10px 13px;background:#2a241b;border-radius:0 12px 12px 0;color:#e8d5b7;font-size:12px}
+.hidden{display:none!important}.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-size:11px;font-weight:700}.tag{display:inline-block;border-radius:99px;padding:4px 8px;background:#2c3724;color:var(--lime);font-size:11px;font-weight:800}
+.chart{height:150px;display:flex;align-items:end;gap:8px;padding:12px 2px 0;border-bottom:1px solid var(--line)}.barwrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:end}.bar{width:100%;max-width:36px;background:linear-gradient(180deg,var(--lime),#789c3b);border-radius:7px 7px 2px 2px;min-height:2px}.barwrap small{font-size:10px;color:var(--muted)}
+footer{color:var(--muted);font-size:11px;text-align:center;margin-top:25px}
+@media(max-width:760px){.app{padding:17px 13px 45px}.hero{align-items:start;flex-direction:column}.goal{width:100%}.span8,.span7,.span6,.span5,.span4{grid-column:span 12}.formrow{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(3,1fr)}.card{padding:15px}.big{font-size:27px}.datepill{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="logo">R</div><div><strong>RECOMP</strong><small>PERSONAL BODY TRACKER</small></div></div>
+ <div class="datepill" id="todayLabel"></div>
+</header>
+<section class="hero">
+ <div><div class="eyebrow">Il tuo percorso · 84 kg / 190 cm</div><h1>Costruisci. Definisci.<br><span class="lime">Monitora i progressi.</span></h1><p>Un unico spazio per calorie, pasti, allenamenti, misure e obiettivi. I dati vengono salvati su questo dispositivo.</p></div>
+ <div class="goal"><span>OBIETTIVO CIRCONFERENZA FIANCHI</span><b>−5 cm</b><span>Misura il punto più largo dei glutei</span></div>
+</section>
+<nav class="tabs">
+ <button class="tab active" data-tab="dashboard">Panoramica</button><button class="tab" data-tab="diary">Diario calorie</button><button class="tab" data-tab="meals">Piano pasti</button><button class="tab" data-tab="progress">Progressi</button><button class="tab" data-tab="week">Settimana</button><button class="tab" data-tab="shopping">Spesa</button>
+</nav>
+
+<section id="dashboard" class="view">
+ <div class="grid">
+  <div class="card span8">
+   <div class="row"><div><div class="eyebrow">Riepilogo di oggi</div><h2 id="dayTypeTitle">Giornata di allenamento</h2></div><select id="dayType" style="max-width:170px"><option value="training">Allenamento</option><option value="rest">Riposo</option></select></div>
+   <div class="row" style="align-items:end"><div><div class="big"><span id="consumed">0</span><span class="muted" style="font-size:17px"> / </span><span id="target">2800</span></div><div class="small">kcal consumate / obiettivo</div></div><div class="tag" id="remaining">2.800 kcal rimanenti</div></div>
+   <div class="progress"><i id="calBar"></i></div>
+   <div class="stats"><div class="stat"><b id="pNow">0 g</b><span>Proteine / 170 g</span></div><div class="stat"><b id="cNow">0 g</b><span>Carboidrati / <span id="cTarget">360</span> g</span></div><div class="stat"><b id="fNow">0 g</b><span>Grassi / <span id="fTarget">75</span> g</span></div></div>
+  </div>
+  <div class="card span4">
+   <h2>Check-in rapido</h2>
+   <div class="field"><label>Peso di oggi (kg)</label><input id="quickWeight" type="number" step=".1" placeholder="Es. 83.8"></div>
+   <div class="field" style="margin-top:10px"><label>Note della giornata</label><input id="quickNote" placeholder="Energia, fame, allenamento..."></div>
+   <button class="btn" style="width:100%;margin-top:12px" id="saveQuick">Salva check-in</button>
+   <p class="small" id="quickMsg">Il peso viene aggiunto allo storico.</p>
+  </div>
+  <div class="card span6">
+   <div class="row"><h2>Andamento calorie</h2><span class="small">ultimi 7 giorni</span></div>
+   <div class="chart" id="calChart"></div><div class="small" style="margin-top:9px">Registra i pasti nel Diario calorie per vedere i dati.</div>
+  </div>
+  <div class="card span6">
+   <h2>Le tue linee guida</h2>
+   <div class="list">
+    <div class="item"><div><div class="name">Allenamento</div><div class="meta">Pesi + almeno 20 min cardio</div></div><b class="lime">2.800 kcal</b></div>
+    <div class="item"><div><div class="name">Riposo</div><div class="meta">Giornata lavorativa normale</div></div><b class="lime">2.550 kcal</b></div>
+    <div class="item"><div><div class="name">Proteine</div><div class="meta">Tutti i giorni</div></div><b>170 g</b></div>
+    <div class="item"><div><div class="name">Sonno</div><div class="meta">Punta a 7–9 ore</div></div><b>7–9 h</b></div>
+   </div>
+  </div>
+  <div class="card span12"><div class="notice">Nota: il grasso non si può ridurre in modo localizzato sui fianchi. Il target di −5 cm è un obiettivo da monitorare; la taglia dei pantaloni non sostituisce una misurazione con metro da sarta.</div></div>
+ </div>
+</section>
+
+<section id="diary" class="view hidden">
+ <div class="grid">
+  <div class="card span7">
+   <div class="row"><div><div class="eyebrow">Tracking giornaliero</div><h2>Registra un alimento o pasto</h2></div><input id="logDate" type="date" style="max-width:155px"></div>
+   <div class="formrow">
+    <div class="field"><label>Alimento / pasto</label><input id="foodName" placeholder="Es. pollo e riso"></div>
+    <div class="field"><label>Calorie</label><input id="foodKcal" type="number" min="0" placeholder="kcal"></div>
+    <div class="field"><label>Proteine (g)</label><input id="foodP" type="number" min="0" placeholder="g"></div>
+    <div class="field"><label>Carboidrati (g)</label><input id="foodC" type="number" min="0" placeholder="g"></div>
+   </div>
+   <div class="formrow" style="margin-top:9px"><div class="field"><label>Grassi (g)</label><input id="foodF" type="number" min="0" placeholder="g"></div><div style="display:flex;align-items:end"><button class="btn" id="addFood" style="width:100%">+ Aggiungi</button></div></div>
+   <p class="small">Inserisci i valori nutrizionali dall'etichetta o da una banca dati affidabile. Le quantità del piano sono pesate come indicato nelle note.</p>
+  </div>
+  <div class="card span5"><h2>Totale del giorno selezionato</h2><div class="big"><span id="diaryKcal">0</span> <span class="small">kcal</span></div><div class="progress"><i id="diaryBar"></i></div><div class="macro"><div><b id="diaryP">0 g</b><span>Proteine</span></div><div><b id="diaryC">0 g</b><span>Carboidrati</span></div><div><b id="diaryF">0 g</b><span>Grassi</span></div></div></div>
+  <div class="card span12"><div class="row"><h2>Alimenti registrati</h2><button class="btn secondary smallbtn" id="clearDay">Svuota giornata</button></div><div class="list" id="foodList"></div></div>
+ </div>
+</section>
+
+<section id="meals" class="view hidden">
+ <div class="row" style="margin-bottom:14px;flex-wrap:wrap"><div><div class="eyebrow">Menu di riferimento</div><h2 style="margin:5px 0">Piano pasti</h2><div class="small">Orari orientativi · allenamento dopo il lavoro</div></div><select id="mealMode" style="max-width:190px"><option value="training">Giorno allenamento</option><option value="rest">Giorno riposo</option></select></div>
+ <div class="grid"><div class="card span7"><div id="mealPlan"></div></div><div class="card span5"><h2>Regole di pesatura</h2><div class="list"><div class="item"><span>Riso e pasta</span><b>peso a crudo</b></div><div class="item"><span>Carne e pesce</span><b>peso a crudo</b></div><div class="item"><span>Tonno</span><b>peso sgocciolato</b></div><div class="item"><span>Patate</span><b>peso prima della cottura</b></div><div class="item"><span>Olio</span><b>pesato in grammi</b></div></div><div class="notice" style="margin-top:14px">I valori calorici dei singoli pasti sono stime: possono cambiare secondo marca, taglio, cottura e condimenti. Per il diario usa i valori effettivi degli alimenti.</div><h2 style="margin-top:20px">Pasti liberi</h2><p class="small">Due pasti liberi a settimana: sostituiscono un pasto previsto, non un'intera giornata. Mantieni porzioni ragionevoli e non compensare saltando i pasti.</p></div></div>
+</section>
+
+<section id="progress" class="view hidden">
+ <div class="grid">
+  <div class="card span6"><div class="eyebrow">Storico corporeo</div><h2>Registra le misure</h2>
+   <div class="formrow"><div class="field"><label>Data</label><input type="date" id="measureDate"></div><div class="field"><label>Peso (kg)</label><input type="number" id="mWeight" step=".1" placeholder="84.0"></div><div class="field"><label>Vita (cm)</label><input type="number" id="mWaist" step=".1" placeholder="—"></div><div class="field"><label>Fianchi (cm)</label><input type="number" id="mHips" step=".1" placeholder="—"></div></div>
+   <button class="btn" id="addMeasure" style="margin-top:12px;width:100%">Salva misurazione</button>
+   <p class="small">Vita: all'altezza dell'ombelico. Fianchi: punto più largo dei glutei. Misura al mattino, nelle stesse condizioni.</p>
+  </div>
+  <div class="card span6"><h2>Obiettivo fianchi</h2><div class="stats"><div class="stat"><b id="startHips">—</b><span>Prima misura</span></div><div class="stat"><b id="latestHips">—</b><span>Ultima misura</span></div><div class="stat"><b id="hipChange">—</b><span>Variazione</span></div></div><p class="small" style="margin-top:14px">Obiettivo impostato: ridurre la circonferenza di 5 cm rispetto alla prima misurazione registrata.</p></div>
+  <div class="card span12"><h2>Storico misurazioni</h2><div style="overflow:auto"><table class="table"><thead><tr><th>Data</th><th>Peso</th><th>Vita</th><th>Fianchi</th><th></th></tr></thead><tbody id="measureRows"></tbody></table></div></div>
+ </div>
+</section>
+
+<section id="week" class="view hidden">
+ <div class="card"><div class="eyebrow">Organizzazione</div><h2>Settimana tipo</h2><div class="small">Puoi cambiare il tipo di giornata in base a quando svolgi davvero la scheda.</div><div style="overflow:auto;margin-top:12px"><table class="table"><thead><tr><th>Giorno</th><th>Programma</th><th>Target</th></tr></thead><tbody>
+ <tr><td>Lunedì</td><td>Torso A</td><td><span class="tag">2.800 kcal</span></td></tr><tr><td>Martedì</td><td>Limbs A</td><td><span class="tag">2.800 kcal</span></td></tr><tr><td>Mercoledì</td><td>Riposo</td><td>2.550 kcal</td></tr><tr><td>Giovedì</td><td>Torso B</td><td><span class="tag">2.800 kcal</span></td></tr><tr><td>Venerdì</td><td>Limbs B</td><td><span class="tag">2.800 kcal</span></td></tr><tr><td>Sabato</td><td>Riposo + turno 18:30–00:00</td><td>2.550 kcal</td></tr><tr><td>Domenica</td><td>Riposo</td><td>2.550 kcal</td></tr></tbody></table></div>
+ <div class="notice" style="margin-top:14px">Se ti alleni 3 volte invece di 4, imposta il giorno extra come riposo. Il pasto libero del sabato/domenica deve rientrare nel totale calorico settimanale.</div></div>
+</section>
+
+<section id="shopping" class="view hidden">
+ <div class="card"><div class="row"><div><div class="eyebrow">Preparazione settimanale</div><h2>Lista della spesa</h2></div><button class="btn secondary smallbtn" id="resetShop">Reset</button></div><div class="progress"><i id="shopBar"></i></div><div class="small" id="shopCount"></div><div id="shopList" style="margin-top:12px"></div></div>
+</section>
+<footer>RECOMP · Tracker personale · I dati restano salvati nel browser di questo dispositivo. Esporta periodicamente un backup.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toLocaleDateString('en-CA');
+const key='recomp_tracker_v1';
+let data=JSON.parse(localStorage.getItem(key)||'{"logs":{},"measurements":[],"shopping":{}}');
+function save(){localStorage.setItem(key,JSON.stringify(data))}
+function totals(date){return (data.logs[date]||[]).reduce((a,x)=>({k:a.k+x.k,p:a.p+x.p,c:a.c+x.c,f:a.f+x.f}),{k:0,p:0,c:0,f:0})}
+function currentMode(){return $('dayType').value}
+function targets(mode){return mode==='training'?{k:2800,p:170,c:360,f:75}:{k:2550,p:170,c:288,f:80}}
+function fmt(n){return Math.round(n*10)/10}
+function updateDashboard(){
+ const d=today(),mode=currentMode(),t=targets(mode),v=totals(d),rem=t.k-v.k;
+ $('dayTypeTitle').textContent=mode==='training'?'Giornata di allenamento':'Giornata di riposo';
+ $('consumed').textContent=Math.round(v.k);$('target').textContent=t.k;$('remaining').textContent=rem>=0?Math.round(rem)+' kcal rimanenti':Math.round(-rem)+' kcal oltre obiettivo';
+ $('calBar').style.width=Math.min(100,v.k/t.k*100)+'%';
+ $('pNow').textContent=fmt(v.p)+' g';$('cNow').textContent=fmt(v.c)+' g';$('fNow').textContent=fmt(v.f)+' g';
+ $('cTarget').textContent=t.c;$('fTarget').textContent=t.f;
+ renderChart();
+}
+function renderDiary(){
+ const d=$('logDate').value||today(),v=totals(d),mode=currentMode(),t=targets(mode);
+ $('diaryKcal').textContent=Math.round(v.k);$('diaryP').textContent=fmt(v.p)+' g';$('diaryC').textContent=fmt(v.c)+' g';$('diaryF').textContent=fmt(v.f)+' g';$('diaryBar').style.width=Math.min(100,v.k/t.k*100)+'%';
+ const list=data.logs[d]||[];
+ $('foodList').innerHTML=list.length?list.map((x,i)=>`<div class="item"><div><div class="name">${esc(x.n)}</div><div class="meta">${x.k} kcal · P ${x.p} g · C ${x.c} g · F ${x.f} g</div></div><button class="btn danger smallbtn" onclick="removeFood('${d}',${i})">Elimina</button></div>`).join(''):'<p class="small">Nessun alimento registrato per questa data.</p>';
+}
+function removeFood(d,i){data.logs[d].splice(i,1);save();renderDiary();updateDashboard()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('addFood').onclick=()=>{let n=$('foodName').value.trim(),k=+$('foodKcal').value,p=+$('foodP').value,c=+$('foodC').value,f=+$('foodF').value,d=$('logDate').value||today();if(!n||!Number.isFinite(k)||k<0){alert('Inserisci almeno nome e calorie valide.');return}data.logs[d]??=[];data.logs[d].push({n,k,p:p||0,c:c||0,f:f||0});save();['foodName','foodKcal','foodP','foodC','foodF'].forEach(id=>$(id).value='');renderDiary();updateDashboard()};
+$('clearDay').onclick=()=>{let d=$('logDate').value||today();if(confirm('Eliminare tutte le registrazioni di questa giornata?')){delete data.logs[d];save();renderDiary();updateDashboard()}};
+$('dayType').onchange=()=>{updateDashboard();renderDiary()};$('logDate').onchange=renderDiary;
+$('saveQuick').onclick=()=>{let w=+$('quickWeight').value;if(w>0){data.measurements.push({date:today(),weight:w,waist:null,hips:null});save();$('quickMsg').textContent='Peso salvato nello storico.';renderMeasurements()}else $('quickMsg').textContent='Inserisci un peso valido.'};
+const trainingMeals=[
+ ['06:00 · Colazione','535',['Fiocchi d’avena 60 g','Yogurt greco 0% 200 g','Banana 100 g','Miele 10 g','Noci 10 g']],
+ ['10:00 · Spuntino','340',['Pane integrale 70 g','Bresaola 50 g','Mela 150 g']],
+ ['13:00 · Pranzo','690',['Riso basmati 100 g (crudo)','Petto di pollo 160 g','Verdure 200 g','Olio EVO 10 g']],
+ ['17:15 · Pre-allenamento','270',['Whey 25 g','Banana 120 g','Gallette di riso 20 g']],
+ ['20:30–21:00 · Cena post-allenamento','760',['Salmone 150 g','Patate 300 g','Verdure 200 g','Olio EVO 5 g','Pane 50 g']],
+ ['22:30 · Spuntino serale','210',['Yogurt greco 0% 170 g','Corn flakes 30 g']]
+];
+const restMeals=[
+ ['06:00–08:00 · Colazione','485',['Uova intere 2 (circa 120 g)','Pane integrale 100 g','Kiwi 150 g']],
+ ['10:00 · Spuntino','220',['Skyr 170 g','Mandorle 20 g']],
+ ['13:00 · Pranzo','650',['Pasta integrale 100 g (cruda)','Tonno al naturale 120 g sgocciolato','Pomodorini 150 g','Olio EVO 10 g','Parmigiano 10 g']],
+ ['16:30 · Spuntino','225',['Yogurt greco 0% 200 g','Banana 120 g']],
+ ['20:00 · Cena','700',['Manzo magro 170 g','Patate 300 g','Verdure 250 g','Olio EVO 10 g']],
+ ['22:00 · Spuntino serale','250',['Fiocchi di latte 150 g','Pane integrale 50 g']]
+];
+function renderMeals(){let a=$('mealMode').value==='training'?trainingMeals:restMeals;$('mealPlan').innerHTML=a.map(m=>`<div class="meal"><div class="mealhead"><b>${m[0]}</b><strong>~${m[1]} kcal</strong></div><ul>${m[2].map(x=>'<li>'+x+'</li>').join('')}</ul></div>`).join('')+'<div class="small">Totale indicativo dei pasti: le stime dei singoli alimenti possono variare. Usa il Diario per conteggiare i valori reali.</div>'}
+$('mealMode').onchange=renderMeals;
+const shopGroups={'Proteine e latticini':['Petto di pollo – 640 g','Salmone – 150 g','Manzo magro – 170 g','Bresaola – 200 g','Tonno al naturale – 1 confezione grande','Uova – 6','Yogurt greco – circa 1 kg','Skyr – 170 g','Fiocchi di latte – 150 g','Whey protein'],'Carboidrati':['Riso basmati – 400 g','Pasta integrale – 300 g','Pane integrale – 1 confezione','Fiocchi d’avena – 240 g','Patate – 900 g','Gallette di riso','Corn flakes'],'Frutta e verdura':['Banane – 7','Mele – 4','Kiwi – 3','Verdure miste – circa 2 kg','Pomodorini – 450 g'],'Grassi e condimenti':['Olio EVO','Mandorle – 60 g','Noci – 40 g','Parmigiano','Miele']};
+function renderShop(){let all=Object.values(shopGroups).flat(),n=all.filter(x=>data.shopping[x]).length;$('shopCount').textContent=`${n} di ${all.length} prodotti acquistati`;$('shopBar').style.width=n/all.length*100+'%';$('shopList').innerHTML=Object.entries(shopGroups).map(([g,items])=>`<h3 style="font-size:13px;margin:17px 0 8px">${g}</h3><div class="list">${items.map(x=>`<label class="item"><span class="name" style="${data.shopping[x]?'text-decoration:line-through;color:var(--muted)':''}">${x}</span><input class="check" type="checkbox" ${data.shopping[x]?'checked':''} onchange="toggleShop('${esc(x).replace(/'/g,"&#39;")}',this.checked)"></label>`).join('')}</div>`).join('')}
+function toggleShop(x,v){data.shopping[x]=v;save();renderShop()}
+$('resetShop').onclick=()=>{data.shopping={};save();renderShop()};
+$('addMeasure').onclick=()=>{let date=$('measureDate').value||today(),w=$('mWeight').value?+$('mWeight').value:null,wa=$('mWaist').value?+$('mWaist').value:null,h=$('mHips').value?+$('mHips').value:null;if(w===null&&wa===null&&h===null){alert('Inserisci almeno una misura.');return}data.measurements.push({date,weight:w,waist:wa,hips:h});data.measurements.sort((a,b)=>a.date.localeCompare(b.date));save();['mWeight','mWaist','mHips'].forEach(x=>$(x).value='');renderMeasurements()};
+function renderMeasurements(){let a=[...data.measurements].sort((x,y)=>x.date.localeCompare(y.date)),hs=a.filter(x=>x.hips!==null&&x.hips!==undefined);$('startHips').textContent=hs.length?hs[0].hips+' cm':'—';$('latestHips').textContent=hs.length?hs[hs.length-1].hips+' cm':'—';$('hipChange').textContent=hs.length>1?fmt(hs[hs.length-1].hips-hs[0].hips)+' cm':'—';$('measureRows').innerHTML=a.length?a.slice().reverse().map((x,i)=>`<tr><td>${x.date}</td><td>${x.weight??'—'}</td><td>${x.waist??'—'}</td><td>${x.hips??'—'}</td><td><button class="btn danger smallbtn" onclick="deleteMeasure(${a.length-1-i})">×</button></td></tr>`).join(''):'<tr><td colspan="5" class="muted">Nessuna misurazione ancora.</td></tr>'}
+function deleteMeasure(i){data.measurements.splice(i,1);save();renderMeasurements()}
+function renderChart(){let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let s=d.toLocaleDateString('en-CA');days.push({d:s,v:totals(s).k})}let max=Math.max(2800,...days.map(x=>x.v));$('calChart').innerHTML=days.map(x=>`<div class="barwrap"><div class="bar" style="height:${x.v?Math.max(3,x.v/max*115):2}px"></div><small>${x.d.slice(5)}</small></div>`).join('')}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));if(b.dataset.tab==='diary')renderDiary();if(b.dataset.tab==='progress')renderMeasurements();if(b.dataset.tab==='shopping')renderShop()});
+$('todayLabel').textContent=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+$('logDate').value=today();$('measureDate').value=today();updateDashboard();renderDiary();renderMeals();renderMeasurements();renderShop();
+</script>
+</body></html>
